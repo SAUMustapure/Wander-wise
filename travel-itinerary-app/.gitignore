@@ -1,0 +1,68 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+# /node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+
+# production build
+/build
+/dist
+
+# misc
+.DS_Store
+*.pem
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# editor directories and files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# optional cache folders
+/.cache
+/.parcel-cache
+/.eslintcache
+/.turbo
+/.vite
+/.next
+
+# system files
+Thumbs.db
+
+# static hosting
+/out
+
+# vercel / netlify
+.vercel
+.netlify
+
+# TypeScript
+*.tsbuildinfo
+
+# Ignore dependencies
+node_modules/
+
+# Ignore npm lock file
+package-lock.json
+
+# Ignore package manifest
+package.json

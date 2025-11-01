@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0b1021;
+  --foreground: #f2f2f7;
+  --accent: #6ee7f8;
+  --accent-2: #a78bfa;
+  --card: #0f162f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1021;
+    --foreground: #f2f2f7;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* App background gradient */
+.app-gradient {
+  background-image: radial-gradient(1200px 600px at 10% 10%, rgba(167,139,250,0.25), transparent 60%),
+    radial-gradient(1200px 800px at 90% 20%, rgba(110,231,248,0.25), transparent 60%),
+    linear-gradient(180deg, #0b1021 0%, #0b1228 50%, #0c152f 100%);
+}
+
+/* Cards */
+.card {
+  @apply rounded-xl border border-white/10 bg-[var(--card)] shadow-[0_10px_30px_rgba(0,0,0,0.35)];
+}
+
+/* Dark placeholder text */
+input::placeholder, textarea::placeholder {
+  color: #8b8b95;
+}
+
+/* Buttons */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-sky-400 to-violet-500 text-white px-5 py-2.5 shadow-lg shadow-violet-500/20 hover:opacity-95 transition;
+}
+.btn-outline {
+  @apply inline-flex items-center justify-center rounded-lg border border-sky-400/50 text-sky-300 px-5 py-2.5 hover:bg-sky-400/10 transition;
+}

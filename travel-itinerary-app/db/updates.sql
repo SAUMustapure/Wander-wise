@@ -1,0 +1,52 @@
+-- Add password column for credentials-based auth
+ALTER TABLE Users
+  ADD COLUMN PasswordHash VARCHAR(255) NULL AFTER Gmail;
+
+-- Wishlist tables
+CREATE TABLE IF NOT EXISTS WISHLIST (
+  wishlist_id INT PRIMARY KEY AUTO_INCREMENT,
+  user_id INT NOT NULL,
+  trip_id INT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES Users(user_id) ON DELETE CASCADE,
+  FOREIGN KEY (trip_id) REFERENCES TRIP(trip_id) ON DELETE CASCADE
+);
+
+-- Cart tables
+CREATE TABLE IF NOT EXISTS CART (
+  cart_id INT PRIMARY KEY AUTO_INCREMENT,
+  user_id INT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES Users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS CART_ITEM (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  cart_id INT NOT NULL,
+  trip_id INT NOT NULL,
+  added_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (cart_id) REFERENCES CART(cart_id) ON DELETE CASCADE,
+  FOREIGN KEY (trip_id) REFERENCES TRIP(trip_id) ON DELETE CASCADE
+);
+
+-- Trip destination to store chosen location text
+ALTER TABLE TRIP
+  ADD COLUMN destination VARCHAR(150) NULL AFTER user_id;
+
+-- Orders for checkout persistence
+CREATE TABLE IF NOT EXISTS ORDERS (
+  order_id INT PRIMARY KEY AUTO_INCREMENT,
+  user_id INT NOT NULL,
+  total_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  payment_status ENUM('pending','paid','failed') DEFAULT 'paid',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES Users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS ORDER_TRIP (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  order_id INT NOT NULL,
+  trip_id INT NOT NULL,
+  FOREIGN KEY (order_id) REFERENCES ORDERS(order_id) ON DELETE CASCADE,
+  FOREIGN KEY (trip_id) REFERENCES TRIP(trip_id) ON DELETE CASCADE
+);
